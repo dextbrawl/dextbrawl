@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="Nico Sánchez Álvarez. Computer vision, signals, and lately deep learning. Computer Engineering, 3rd year, Universidad de Córdoba." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Nico Sánchez Álvarez. I do things. Computer vision, signals, and lately deep learning. Computer Engineering, 3rd year, Universidad de Córdoba." width="100%">
 </picture>
 
 <br><br>

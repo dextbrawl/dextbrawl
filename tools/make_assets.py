@@ -69,13 +69,12 @@ def header():
         out.append(f'<polyline points="{arc}" fill="none" stroke="{c["mute"]}" stroke-width="0.8" '
                    f'stroke-dasharray="1 5" opacity="0.8"/>')
         out.append(text(2, 66, "NICO SÁNCHEZ ÁLVAREZ", 15, c["mute"], 500, 3.5))
-        out.append(text(-2, 150, "Computer vision,", 60, c["ink"], 300, -1.6))
-        out.append(text(-2, 218, "signals, and lately", 60, c["ink"], 300, -1.6))
-        out.append(text(-2, 286, "deep learning.", 60, c["ink"], 300, -1.6))
-        out.append(text(2, 340, "Computer Engineering, 3rd year · Universidad de Córdoba", 19, c["mute"], 400, 0.2))
+        out.append(text(-3, 178, "I do things.", 84, c["ink"], 300, -2.6))
+        out.append(text(1, 262, "Computer vision, signals, and lately deep learning.", 22, c["ink"], 400, -0.1))
+        out.append(text(2, 296, "Computer Engineering, 3rd year · Universidad de Córdoba", 19, c["mute"], 400, 0.2))
         return "".join(out)
 
-    svg("header", 370, draw)
+    svg("hero", 330, draw)
 
 
 # ------------------------------------------------------------------ section label
