@@ -1,162 +1,132 @@
 <p align="center">
-  <img src="assets/header.svg" alt="Nicolás Sánchez Álvarez — Computer Engineering student · computer vision, signal processing and well-tested tools" width="100%">
+  <img src="assets/header.svg" alt="Nico Sánchez Álvarez. Computer Engineering, Universidad de Córdoba, 3rd year, Computing track. Learning deep learning. Open to internships." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/nicosanchezalvarez/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:nicksanchezalvarez@gmail.com"><img src="https://img.shields.io/badge/Email-1f2335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-  <img src="https://img.shields.io/badge/C%C3%B3rdoba%2C%20Spain-24283b?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Córdoba, Spain">
-  <img src="https://img.shields.io/badge/Open%20to%20internships-2ea043?style=for-the-badge" alt="Open to internships">
+  <a href="https://www.linkedin.com/in/nicosanchezalvarez/"><code>linkedin</code></a> &nbsp;·&nbsp;
+  <a href="mailto:nicksanchezalvarez@gmail.com"><code>nicksanchezalvarez@gmail.com</code></a> &nbsp;·&nbsp;
+  <code>córdoba, es</code> &nbsp;·&nbsp;
+  <code>open to internships</code>
 </p>
 
----
+```
+NICO(1)                     General Commands Manual                    NICO(1)
 
-## 👋 About me
+NAME
+     nico – computer engineering student who would rather be training models
 
-I'm a third-year **Computer Engineering** student at the **Universidad de Córdoba**, in the **Computing** track. I'm drawn to problems where maths meets messy real-world data, such as recovering 3D geometry from a phone video or pulling the tempo and key out of an audio file. I also build full-stack products, including a website for a real client.
+SYNOPSIS
+     nico [--vision] [--signals] [--metaheuristics] [--learn deep]
 
-I like my projects to be **finished, measured and explained**: a CI pipeline, a real test suite, Architecture Decision Records for every non-obvious choice, and a README that a stranger can follow on the first try.
+DESCRIPTION
+     Third year of Computer Engineering at the Universidad de Córdoba,
+     Computing track.
 
-- 👁️ **Into:** computer vision, multiple-view geometry, digital signal processing, algorithms and optimisation
-- 🏛️ **Design:** hexagonal architecture, DDD vocabulary, TDD and contract tests
-- 🤖 **Agentic engineering:** I run AI agents as a team under my own process, not as an autopilot ([more below](#-agentic-engineering))
-- 🎛️ **Off the keyboard:** music production, which is how a side project turned into [cratedig](https://github.com/dextbrawl/cratedig)
+     I like problems where a messy signal turns into something you can
+     measure: a phone video into a point cloud, a drum loop into its tempo
+     and key, a black-box classifier into a formula you can actually read.
 
-## 🚀 Featured work
+     Deep learning is where I'm heading. I'm learning it from the maths up,
+     so this page will change as I go.
+
+     I've also built websites for real clients, and I keep my own projects
+     tested, documented and running in CI.
+
+OPTIONS
+     --hexagonal   Ports and adapters, contract tests, in-memory fakes.
+     --agents      Coding agents work as a team inside a process I wrote:
+                   spec, tickets, TDD, review. I read every diff.
+
+BUGS
+     No neural network worth showing yet. Fix in progress.
+
+SEE ALSO
+     recon3d(1), cratedig(1), opencv(3), deap(3)
+
+UCO                             December 2026                          NICO(1)
+```
+
+<img src="assets/sec-work.svg" alt="Work" width="100%">
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🧊 <a href="https://github.com/dextbrawl/recon3d">recon3d</a></h3>
-      Monocular 3D reconstruction of objects from video using classical <b>Structure from Motion</b>, no neural networks: calibration, SIFT matching, MAGSAC++, incremental PnP registration, global bundle adjustment and point-cloud export.
+      <a href="https://github.com/dextbrawl/recon3d"><img src="https://raw.githubusercontent.com/dextbrawl/recon3d/main/docs/media/hero.gif" alt="Point clouds of a cereal box, shoes and a book, reconstructed by recon3d" width="100%"></a>
+      <h3><a href="https://github.com/dextbrawl/recon3d">recon3d</a></h3>
+      Give it a phone video of an object and you get back a 3D point cloud. It uses classical Structure from Motion with no neural networks: SIFT, MAGSAC++, incremental PnP and bundle adjustment.
       <br><br>
-      Evaluated against <b>ARKit ground truth</b> on Google's Objectron dataset: camera positions within <b>0.2–0.8 cm</b> and mean rotation error of <b>0.5°–1.2°</b> on most sequences, with failures reported too.
+      I checked it against ARKit ground truth on Google's Objectron dataset. On most sequences the cameras land within 0.2–0.8 cm, and the README shows the sequences where it fails too.
       <br><br>
-      <b>~250 tests</b> · <b>18 ADRs</b> · <b>CI</b>
-      <br><br>
-      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-      <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white">
-      <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white">
-      <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white">
+      <code>python</code> <code>opencv</code> <code>scipy</code> <code>~250 tests</code> <code>18 ADRs</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/dextbrawl/recon3d"><img src="https://raw.githubusercontent.com/dextbrawl/recon3d/main/docs/media/hero.gif" alt="Point clouds reconstructed by recon3d from phone videos" width="100%"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/dextbrawl/cratedig"><img src="https://raw.githubusercontent.com/dextbrawl/cratedig/main/demo/demo.gif" alt="cratedig terminal demo detecting BPM and key" width="100%"></a>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🎛️ <a href="https://github.com/dextbrawl/cratedig">cratedig</a></h3>
-      A command-line tool for music producers: it grabs audio from a URL, a playlist or your own sample folders, detects <b>BPM and musical key</b> with pure DSP (no AI), and renames each file so it's ready to drop into Ableton.
+      <a href="https://github.com/dextbrawl/cratedig"><img src="https://raw.githubusercontent.com/dextbrawl/cratedig/main/demo/demo.gif" alt="cratedig detecting 104 BPM and Am in a terminal" width="100%"></a>
+      <h3><a href="https://github.com/dextbrawl/cratedig">cratedig</a></h3>
+      I produce music, and I got tired of guessing the tempo of samples. cratedig takes audio from a URL, a playlist or a folder, detects BPM and key with plain DSP, and renames each file so it's ready for Ableton.
       <br><br>
-      Installable with a single command on macOS, Linux and Windows, documented in English and Spanish.
+      It installs with one command on macOS, Linux and Windows, and the README is in English and Spanish.
       <br><br>
-      <b>~120 tests</b> · <b>CI</b> · <b>GPL-3.0</b>
-      <br><br>
-      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-      <img src="https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=uv&logoColor=white">
-      <img src="https://img.shields.io/badge/Ruff-D7FF64?style=flat-square&logo=ruff&logoColor=black">
-      <img src="https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white">
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>💈 <a href="https://loren-peluqueria.vercel.app">Loren Peluquería</a> · client project</h3>
-      Website commissioned by a <b>real client</b>, a local hair salon: services, opening hours, map and appointment booking through WhatsApp. Delivered and deployed on Vercel.
-      <br><br>
-      <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB">
-      <img src="https://img.shields.io/badge/TanStack%20Start-FF4154?style=flat-square&logo=reactquery&logoColor=white">
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
-      <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
-      <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white">
-      <br><sub>🌐 <a href="https://loren-peluqueria.vercel.app">Live site →</a></sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3>📖 Buzzwords</h3>
-      A bilingual (ES/EN), humorous web dictionary of tech jargon, with terms you can expand in place inside a definition. It is a pnpm monorepo built on a deliberate <b>hexagonal architecture</b>: the domain and use cases in <code>core</code>, ports implemented by <code>adapters</code>, and a shared <b>contract-test suite</b> run against both the in-memory fakes and the real adapters. It has a curation CLI and Playwright e2e tests.
-      <br><br>
-      <img src="https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white">
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
-      <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white">
-      <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white">
-      <br><sub>🔒 Private repo · MVP done, public launch in progress</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>👁️ Computer vision in C++</h3>
-      A series of OpenCV programs written for my Computer Vision course: chroma-key compositing, histogram equalisation and colour balance, unsharp-mask enhancement, edge detectors, <b>camera calibration with pose estimation for augmented reality</b>, and background blur driven by <b>optical flow</b>. Each one comes with a written technical report.
-      <br><br>
-      <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
-      <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white">
-      <img src="https://img.shields.io/badge/CMake-064F8C?style=flat-square&logo=cmake&logoColor=white">
-      <br><sub>🔒 Coursework, private</sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🐾 Animal shelter management</h3>
-      A team web app (4 people) for an animal shelter: workers, enclosures, clinical records, adoptions and school visits, with an automatic visit scheduler. It has <b>role-based access</b> (admin, monitor, vet) enforced on the server, BCrypt passwords, a REST API with a Java client, and a relational schema of 14 tables in MySQL.
-      <br><br>
-      <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
-      <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white">
-      <img src="https://img.shields.io/badge/Spring%20Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white">
-      <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white">
-      <img src="https://img.shields.io/badge/Thymeleaf-005F0F?style=flat-square&logo=thymeleaf&logoColor=white">
-      <br><sub>🔒 Coursework (Web Programming), private</sub>
+      <code>python</code> <code>dsp</code> <code>uv</code> <code>~120 tests</code> <code>gpl-3.0</code>
     </td>
   </tr>
 </table>
 
-## 🤖 Agentic engineering
+**[loren-peluqueria](https://loren-peluqueria.vercel.app)** &nbsp; <code>client</code> <code>react</code> <code>tanstack start</code> <code>tailwind</code> <code>vercel</code><br>
+A website commissioned by a hair salon, with services, opening hours, a map and booking over WhatsApp. It's live.
 
-I build with AI agents through a process I designed and keep under version control, so the agents stay inside it:
+**buzzwords** &nbsp; <code>private</code> <code>astro</code> <code>typescript</code> <code>hexagonal</code><br>
+A tongue-in-cheek bilingual dictionary of tech jargon. The domain lives in `core`, the adapters implement its ports, and one shared contract suite runs against both the in-memory fakes and the real adapters. The MVP is done.
 
-- **Orchestrator + subagents:** the main session plans and decides, a fast model researches and a mid-size model implements, with independent tasks dispatched in parallel. Each handoff is self-contained and comes with a definition of done.
-- **Spec-driven flow:** grilling → spec → tickets → implementation with TDD → code review. Decisions go into ADRs and the vocabulary into a domain glossary.
-- **Verification first:** nothing counts as done until I've read the diff and the tests pass. I also keep evaluation cases to check how the agents behave.
+**vision-in-c++** &nbsp; <code>coursework</code> <code>c++</code> <code>opencv</code><br>
+Computer Vision lab work: chroma key, histogram equalisation, unsharp masking, edge detectors, camera calibration with pose estimation for augmented reality, and background blur driven by optical flow. Each one comes with a written report.
 
-<img src="https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white"> <img src="https://img.shields.io/badge/Subagents-1f2335?style=flat-square"> <img src="https://img.shields.io/badge/Skills-1f2335?style=flat-square"> <img src="https://img.shields.io/badge/Evals-1f2335?style=flat-square">
+**shelter-app** &nbsp; <code>team of 4</code> <code>java</code> <code>spring boot</code> <code>mysql</code><br>
+Management software for an animal shelter, covering adoptions, clinical records and school visits, plus a scheduler that assigns monitors to visits. Roles are enforced on the server, passwords are hashed with BCrypt, and there's a REST API backed by a 14-table schema.
 
-## 🧩 More projects
+**algorithms** &nbsp; <code>c++</code><br>
+Coursework that measures the complexity of sorting algorithms and fits curves to the timings, plus divide and conquer, backtracking (the knight's tour), and greedy and dynamic-programming solutions to the change-making and knapsack problems.
 
-- 🐧 **[KataPython 2026](https://github.com/dextbrawl/KataPython2026)**: I designed and wrote this test-driven Python kata for the [Aula de Software Libre](https://github.com/aulasoftwarelibre) at UCO. You help Tux explore Antarctica by making the `pytest` suite pass phase by phase, then write algorithms that solve the game on their own.
-- 🧮 **Algorithms (C++)**: empirical complexity analysis of sorting algorithms with curve fitting in gnuplot, divide and conquer (merge sort), backtracking (knight's tour), and greedy and dynamic-programming solutions to the change-making and knapsack problems.
-- 🧬 **[Metaheuristics](https://github.com/dextbrawl/Metaheuristicas)**: lab work on optimisation algorithms in Python.
-- 🏠 **PisoFranco**: a team-built Flutter app for students who share a flat, backed by a relational data model.
+**[katapython-2026](https://github.com/dextbrawl/KataPython2026)** &nbsp; <code>python</code> <code>pytest</code> <code>teaching</code><br>
+A coding kata I designed for the [Aula de Software Libre](https://github.com/aulasoftwarelibre). You make a test suite pass phase by phase so Tux can survive Antarctica, then write an algorithm that plays the game for you.
 
-## 🧰 Toolbox
+<img src="assets/sec-ml.svg" alt="Machine learning" width="100%">
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white">
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
-  <img src="https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=mysql&logoColor=white">
-  <img src="https://img.shields.io/badge/Bash-121011?style=for-the-badge&logo=gnubash&logoColor=white">
-  <br>
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white">
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white">
-  <img src="https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white">
-  <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white">
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
-  <img src="https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white">
-  <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
-  <br>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
-  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white">
-  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white">
-  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white">
-  <img src="https://img.shields.io/badge/CMake-064F8C?style=for-the-badge&logo=cmake&logoColor=white">
-  <br>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white">
-  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white">
-  <img src="https://img.shields.io/badge/uv-DE5FE9?style=for-the-badge&logo=uv&logoColor=white">
-  <img src="https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white">
-  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
-  <img src="https://img.shields.io/badge/Claude%20Code-D97757?style=for-the-badge&logo=claude&logoColor=white">
-</p>
+Metaheuristics is the course where optimisation and machine learning first came together for me. All three projects below were done in a team of five ([repo](https://github.com/dextbrawl/Metaheuristicas)).
 
-<p align="center"><sub>Made in Córdoba · reconstructing the world one keyframe at a time.</sub></p>
+**Reading a black box.** We were handed two pickled classifiers and nothing else. We located points on their decision boundary by bisection, then used genetic programming (DEAP) to evolve a closed-form formula that traces it. This is model A after 1000 generations:
+
+<img src="assets/boundary.svg" alt="ASCII plot of the decision boundary evolved by genetic programming for black-box model A, with its formula" width="100%">
+
+**Tuning a random forest with a genetic algorithm.** We searched the random forest's hyperparameters on the wine-quality dataset using tournament selection, n-point and uniform crossover, and crowding replacement. We then compared that against grid search and random search with Friedman and Holm tests.
+
+**Segmenting time series.** The task was to place *k* breakpoints so that a piecewise fit has the lowest MSE. We tried parallel random search, hill climbing and simulated annealing with four cooling schedules.
+
+**Next: deep learning.** I'm starting from the maths. Repos will show up here as I go.
+
+<img src="assets/sec-stack.svg" alt="Stack" width="100%">
+
+```
+~/stack
+├── lang/      python  c++  java  typescript  javascript  sql  bash
+├── vision/    opencv  numpy  scipy
+├── ml/        scikit-learn  deap  pandas       (learning: deep learning)
+├── web/       spring boot  react  tanstack  astro  tailwind  thymeleaf
+├── data/      mysql  sqlite
+├── test/      pytest  vitest  playwright
+├── build/     uv  pnpm  cmake  maven  github actions  vercel
+└── agents/    claude code, subagents, skills, evals
+
+8 directories, 0 regrets
+```
+
+<img src="assets/sec-contact.svg" alt="Contact" width="100%">
+
+I'm looking for internships, research grants, or just a hard problem with real data behind it.
+
+<a href="https://www.linkedin.com/in/nicosanchezalvarez/"><code>linkedin.com/in/nicosanchezalvarez</code></a> &nbsp;·&nbsp; <a href="mailto:nicksanchezalvarez@gmail.com"><code>nicksanchezalvarez@gmail.com</code></a>
+
+```
+nico@uco:~$ logout
+
+[Process completed]
+```
