@@ -145,7 +145,7 @@ def header():
     # colour swatches, neofetch style
     for i, c in enumerate([BG, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, FG]):
         b.append(f'<rect x="{905 + i * 26}" y="380" width="26" height="14" fill="{c}" stroke="#303030"/>')
-    (OUT / "header.svg").write_text(window(W, H, "nico@uco: ~ — bash — 120×32", "".join(b)))
+    (OUT / "header-v2.svg").write_text(window(W, H, "nico@uco: ~ — bash — 120×32", "".join(b)))
 
 
 # ---------------------------------------------------------------- section bars

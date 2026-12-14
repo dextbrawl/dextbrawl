@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" alt="Nico Sánchez Álvarez. Computer Engineering, Universidad de Córdoba, 3rd year, Computing track. Learning deep learning. Open to internships." width="100%">
+  <img src="assets/header-v2.svg" alt="Nico Sánchez Álvarez. Computer Engineering, Universidad de Córdoba, 3rd year, Computing track. Learning deep learning. Open to internships." width="100%">
 </p>
 
 <p align="center">
