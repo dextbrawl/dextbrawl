@@ -1,11 +1,12 @@
-"""Generates the SVGs in assets/ (a light and a dark version of each).
+"""Generates assets/header.svg: "I do things." next to a spinning ASCII galaxy.
 
-The header is a (2,3) torus knot rendered as ASCII, one frame per step of a
-120 degree turn (the knot is 3-fold symmetric, so that loops seamlessly).
+The galaxy is two-armed and its noise is made point-symmetric, so half a turn
+brings it back to the first frame and the loop is seamless.
 
 Run: python3 tools/make_assets.py
 """
 import math
+import random
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -16,126 +17,146 @@ for old in OUT.glob("*.svg"):
 
 FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif'
 MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
-W = 1200
+W, H = 1200, 360
+BG = "#07060d"
 
-THEMES = {
-    "light": {"ink": "#111111", "mute": "#8a8a8a", "faint": "#d9d9d9", "glow": False},
-    "dark": {"ink": "#ededed", "mute": "#8b8b8b", "faint": "#2e2e2e", "glow": True},
-}
+# ------------------------------------------------------------------ galaxy
+COLS, ROWS = 176, 56
+FS, LH = 7, 6.2            # font size and line height; a char is ~0.6*FS wide
+CW = FS * 0.6
+GX = W - COLS * CW - 16    # left edge of the grid
+GY = (H - ROWS * LH) / 2
+RAMP = " .'`,:;-~=+*o%#@"
+TILT = 0.5                # how flat the disc looks
+FRAMES, DUR = 30, 9.0
 
+# colour by (radius band, brightness band): hot core -> cyan arms -> violet/magenta rim
+PALETTE = [
+    ["#5a3a1a", "#b8743a", "#ffb35c", "#ffe3b0", "#fff7ea"],   # core
+    ["#123a4a", "#1f7fa0", "#36c8e8", "#9df0ff", "#eaffff"],   # inner arms
+    ["#2a1a55", "#5a3bb0", "#8f6bff", "#c9b5ff", "#f1eaff"],   # outer arms
+    ["#3d0f3a", "#8a1f7c", "#e044c4", "#ff9be8", "#ffe6f8"],   # rim
+]
 
-def svg(name, h, draw):
-    for theme, c in THEMES.items():
-        (OUT / f"{name}-{theme}.svg").write_text(
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
-            f'font-family=\'{FONT}\'>{draw(c)}</svg>')
-
-
-def text(x, y, s, size, fill, weight=400, spacing=0, anchor="start"):
-    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" letter-spacing="{spacing}" '
-            f'text-anchor="{anchor}" fill="{fill}">{escape(s)}</text>')
-
-
-# ------------------------------------------------------------------ ascii knot
-COLS, ROWS = 78, 36
-RAMP = " .,-~:;=!*#$@"
-
-
-def knot(t):
-    r = 2 + math.cos(3 * t)
-    return r * math.cos(2 * t), r * math.sin(2 * t), -math.sin(3 * t)
+rnd = random.Random(7)
+GRID = 64
+LAT = [[rnd.random() for _ in range(GRID)] for _ in range(GRID)]
 
 
-def tube():
-    """Points and normals on a thin tube around the knot."""
-    pts = []
-    n_len, n_ring, radius = 1500, 34, 0.42
-    for i in range(n_len):
-        t = 2 * math.pi * i / n_len
-        p, q = knot(t), knot(t + 1e-3)
-        T = [q[k] - p[k] for k in range(3)]
-        n = math.hypot(*T); T = [x / n for x in T]
-        B = [T[1], -T[0], 0.0]  # T x up, up = z
-        n = math.hypot(*B); B = [x / n for x in B]
-        N = [B[1] * T[2] - B[2] * T[1], B[2] * T[0] - B[0] * T[2], B[0] * T[1] - B[1] * T[0]]
-        for j in range(n_ring):
-            u = 2 * math.pi * j / n_ring
-            nv = [math.cos(u) * N[k] + math.sin(u) * B[k] for k in range(3)]
-            pts.append(([p[k] + radius * nv[k] for k in range(3)], nv))
-    return pts
+def vnoise(x, y):
+    x, y = x * 9 + GRID / 2, y * 9 + GRID / 2
+    i, j = int(math.floor(x)), int(math.floor(y))
+    fx, fy = x - i, y - j
+    fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    g = lambda a, b: LAT[a % GRID][b % GRID]
+    top = g(i, j) * (1 - fx) + g(i + 1, j) * fx
+    bot = g(i, j + 1) * (1 - fx) + g(i + 1, j + 1) * fx
+    return top * (1 - fy) + bot * fy
 
 
-def render(pts, spin, tilt):
-    zbuf = [[0.0] * COLS for _ in range(ROWS)]
-    out = [[" "] * COLS for _ in range(ROWS)]
-    cs, ss, ct, st = math.cos(spin), math.sin(spin), math.cos(tilt), math.sin(tilt)
-    lx, ly, lz = -0.35, 0.55, -0.76
-
-    def rot(v):
-        x, y, z = v
-        x, y = x * cs - y * ss, x * ss + y * cs
-        y, z = y * ct - z * st, y * st + z * ct
-        return x, y, z
-
-    for p, nv in pts:
-        x, y, z = rot(p)
-        ooz = 1 / (z + 8.5)
-        sx, sy = int(COLS / 2 + 74 * x * ooz), int(ROWS / 2 - 42 * y * ooz)
-        if 0 <= sx < COLS and 0 <= sy < ROWS and ooz > zbuf[sy][sx]:
-            zbuf[sy][sx] = ooz
-            a, b, c = rot(nv)
-            lum = max(0.0, a * lx + b * ly + c * lz)
-            out[sy][sx] = RAMP[1 + int(lum ** 0.8 * (len(RAMP) - 2) + 0.5)]
-    return ["".join(r) for r in out]
+def noise(x, y):  # point-symmetric fbm
+    s = 0
+    for o, w in ((1, 0.55), (2.1, 0.3), (4.3, 0.15)):
+        s += w * (vnoise(x * o, y * o) + vnoise(-x * o, -y * o)) / 2
+    return s
 
 
-def frames(n=36):
-    pts = tube()
-    return [render(pts, 2 * math.pi / 3 * k / n, 0.62) for k in range(n)]
+def galaxy(phi):
+    rows = []
+    for r in range(ROWS):
+        row = []
+        for c in range(COLS):
+            x = (c - COLS / 2 + 0.5) / (COLS / 2)
+            y = (r - ROWS / 2 + 0.5) / (ROWS / 2) * (ROWS * LH) / (COLS * CW) / TILT * 1.0
+            rad = math.hypot(x, y)
+            if rad > 1.15:
+                row.append(None); continue
+            th = math.atan2(y, x)
+            # rotate into the galaxy's own frame
+            xr, yr = rad * math.cos(th - phi), rad * math.sin(th - phi)
+            n = noise(xr, yr)
+            arm = math.cos(2 * (th - phi) - 3.2 * math.log(rad + 0.03))
+            arm = max(0.0, arm) ** 3
+            core = math.exp(-(rad / 0.085) ** 2)
+            disc = math.exp(-rad / 0.35)
+            v = 0.95 * core + (0.75 * arm + 0.25) * disc * (0.4 + 1.1 * n) * 1.6
+            v *= max(0.0, 1 - (rad / 1.1) ** 4)
+            if v < 0.07:
+                row.append(None); continue
+            v = min(v, 1.0)
+            ch = RAMP[min(len(RAMP) - 1, 1 + int(v ** 0.75 * (len(RAMP) - 1)))]
+            band = 0 if rad < 0.11 else 1 if rad < 0.42 else 2 if rad < 0.72 else 3
+            shade = min(4, int(v ** 0.7 * 5))
+            row.append((ch, PALETTE[band][shade]))
+        rows.append(row)
+    return rows
+
+
+def frame_svg(cells, cls, delay):
+    """One <text> per colour; each line split into runs so blanks cost nothing."""
+    by_col = {}
+    for r, row in enumerate(cells):
+        c = 0
+        while c < COLS:
+            cell = row[c]
+            if cell is None:
+                c += 1; continue
+            col = cell[1]
+            start, buf = c, []
+            while c < COLS and row[c] is not None and row[c][1] == col:
+                buf.append(row[c][0]); c += 1
+            by_col.setdefault(col, []).append((r, start, "".join(buf)))
+    out = [f'<g class="{cls}" style="animation-delay:{delay:.3f}s">']
+    for col, runs in by_col.items():
+        out.append(f'<text fill="{col}">')
+        out.extend(f'<tspan x="{GX + s * CW:.1f}" y="{GY + (r + 1) * LH:.1f}">{escape(t)}</tspan>' for r, s, t in runs)
+        out.append("</text>")
+    out.append("</g>")
+    return "".join(out)
+
+
+def stars():
+    rs = random.Random(11)
+    out = []
+    for i in range(140):
+        x, y = rs.uniform(0, W), rs.uniform(0, H)
+        ch = rs.choice("..··+*")
+        col = rs.choice(["#ffffff", "#9df0ff", "#ffb3ec", "#c9b5ff"])
+        tw = rs.random() < 0.45
+        attrs = (f' class="tw" style="animation-delay:-{rs.uniform(0, 4):.2f}s;animation-duration:{rs.uniform(2.5, 5):.2f}s"'
+                 if tw else "")
+        out.append(f'<text x="{x:.0f}" y="{y:.0f}" fill="{col}" opacity="{rs.uniform(0.25, 0.8):.2f}"{attrs}>{escape(ch)}</text>')
+    return f'<g font-family=\'{MONO}\' font-size="9">{"".join(out)}</g>'
 
 
 def header():
-    fr = frames()
-    n, dur = len(fr), 3.6
-    size, lh = 10, 10.5
-    ax, ay = W - COLS * size * 0.6 - 10, 12
+    n = FRAMES
     style = ("<style>"
-             f".k{{opacity:0;animation:k {dur}s steps(1,end) infinite}}"
+             f".k{{opacity:0;animation:k {DUR}s steps(1,end) infinite}}"
              f"@keyframes k{{0%{{opacity:1}}{100 / n:.4f}%{{opacity:0}}100%{{opacity:0}}}}"
-             "@media (prefers-reduced-motion:reduce){.k{animation:none}.k0{opacity:1}}"
+             ".tw{animation:tw 4s ease-in-out infinite}"
+             "@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}"
+             "@media (prefers-reduced-motion:reduce){.k,.tw{animation:none}.k0{opacity:1}}"
              "</style>")
-
-    def draw(c):
-        out = [style]
-        if c["glow"]:
-            out.append('<filter id="g" x="-10%" y="-10%" width="120%" height="120%">'
-                       '<feGaussianBlur stdDeviation="1.6" result="b"/>'
-                       '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
-        out.append(text(-3, 220, "I do things.", 84, c["ink"], 300, -2.6))
-        out.append(f'<g font-family=\'{MONO}\' font-size="{size}" fill="{c["ink"]}"'
-                   + (' filter="url(#g)"' if c["glow"] else "") + ">")
-        for k, lines in enumerate(fr):
-            out.append(f'<text class="k k{k}" style="animation-delay:{-dur + (k + 0.5) * dur / n:.3f}s" '
-                       f'xml:space="preserve">')
-            for i, line in enumerate(lines):
-                if line.strip():
-                    out.append(f'<tspan x="{ax:.1f}" y="{ay + (i + 1) * lh:.1f}">{escape(line.rstrip())}</tspan>')
-            out.append("</text>")
-        out.append("</g>")
-        return "".join(out)
-
-    svg("header", ay * 2 + ROWS * lh, draw)
-
-
-# ------------------------------------------------------------------ section label
-def label(name, title):
-    def draw(c):
-        return (text(2, 40, title.upper(), 14, c["mute"], 500, 3.5)
-                + f'<line x1="0" y1="58.5" x2="{W}" y2="58.5" stroke="{c["faint"]}"/>')
-    svg(f"label-{name}", 60, draw)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+             f'font-family=\'{FONT}\'>', style,
+             '<defs><filter id="glow" x="-5%" y="-5%" width="110%" height="110%">'
+             '<feGaussianBlur stdDeviation="1.8" result="b"/>'
+             '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+             f'<clipPath id="r"><rect width="{W}" height="{H}" rx="10"/></clipPath></defs>',
+             f'<g clip-path="url(#r)"><rect width="{W}" height="{H}" fill="{BG}"/>',
+             stars(),
+             f'<g font-family=\'{MONO}\' font-size="{FS}" filter="url(#glow)">']
+    for k in range(n):
+        phi = math.pi * k / n
+        parts.append(frame_svg(galaxy(phi), f"k k{k}", -DUR + (k + 0.5) * DUR / n))
+    parts.append("</g>")
+    parts.append(f'<text x="56" y="{H / 2 + 28}" font-size="84" font-weight="300" letter-spacing="-2.6" '
+                 f'fill="#f4f1ff">I do things.</text>')
+    parts.append("</g></svg>")
+    (OUT / "header.svg").write_text("".join(parts))
 
 
 if __name__ == "__main__":
     header()
-    label("contact", "Contact")
-    print("ok")
+    print("ok", (OUT / "header.svg").stat().st_size // 1024, "KB")
